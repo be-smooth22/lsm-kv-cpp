@@ -1,0 +1,16 @@
+power-cut fuzzer: iterations=1000 seed=1 ops/round=150 rounds=3 keys=40 sync_prob=0.20 bug=current
+iterations=1000 crashes=1542 (during open: 314) ops=59774 sync_acked_writes=11366 snapshot_checks=2963 torn_logs_recovered=71
+mock fs: appends=195662 file_syncs=34512 dir_syncs=16366 creates=20907 renames=0 deletes=12371
+damage applied: files_lost=779 bytes_truncated=89987 pages_damaged=12 dir_ops_dropped=1478
+failures=979
+  FAIL iteration=0 round=0 seed=1000003: open failed: Corruption: CURRENT file is malformed (1 bytes)
+  FAIL iteration=1 round=0 seed=1000004: open failed: Corruption: CURRENT file is malformed (3 bytes)
+  FAIL iteration=2 round=0 seed=1000005: open failed: Corruption: CURRENT file is malformed (11 bytes)
+  FAIL iteration=3 round=0 seed=1000006: open failed: Corruption: CURRENT file is malformed (7 bytes)
+  FAIL iteration=4 round=0 seed=1000007: open failed: Corruption: CURRENT file is malformed (13 bytes)
+--- listing after the first failing crash ---
+fuzzdb/000002.log size=701 synced=701
+fuzzdb/000004.log size=0 synced=0
+fuzzdb/000005.sst size=430 synced=430
+fuzzdb/CURRENT size=1 synced=1
+fuzzdb/MANIFEST-000003 size=28 synced=28

@@ -1,0 +1,17 @@
+power-cut fuzzer: iterations=1000 seed=1 ops/round=150 rounds=3 keys=40 sync_prob=0.20 bug=wal
+iterations=1000 crashes=3169 (during open: 898) ops=111310 sync_acked_writes=21414 snapshot_checks=5476 torn_logs_recovered=1028
+mock fs: appends=417721 file_syncs=43390 dir_syncs=39591 creates=45613 renames=4918 deletes=35408
+damage applied: files_lost=1651 bytes_truncated=577740 pages_damaged=157 dir_ops_dropped=3140
+failures=613
+  FAIL iteration=0 round=1 seed=1000003: acked write lost: last sync-acked seq=17 but recovered seq=16 (16 ops durable, history=30)
+  FAIL iteration=1 round=2 seed=1000004: acked write lost: last sync-acked seq=221 but recovered seq=210 (220 ops durable, history=224)
+  FAIL iteration=2 round=0 seed=1000005: acked write lost: last sync-acked seq=41 but recovered seq=33 (40 ops durable, history=42)
+  FAIL iteration=3 round=1 seed=1000006: acked write lost: last sync-acked seq=132 but recovered seq=121 (131 ops durable, history=133)
+  FAIL iteration=5 round=0 seed=1000008: acked write lost: last sync-acked seq=93 but recovered seq=89 (92 ops durable, history=93)
+--- listing after the first failing crash ---
+fuzzdb/000006.sst size=902 synced=902
+fuzzdb/000010.sst size=113 synced=113
+fuzzdb/000011.log size=0 synced=0
+fuzzdb/000013.sst size=591 synced=591
+fuzzdb/CURRENT size=16 synced=16
+fuzzdb/MANIFEST-000012 size=176 synced=176

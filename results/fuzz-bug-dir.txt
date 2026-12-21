@@ -1,0 +1,17 @@
+power-cut fuzzer: iterations=1000 seed=1 ops/round=150 rounds=3 keys=40 sync_prob=0.20 bug=dir
+iterations=1000 crashes=1403 (during open: 329) ops=55529 sync_acked_writes=10624 snapshot_checks=2732 torn_logs_recovered=20
+mock fs: appends=179819 file_syncs=35464 dir_syncs=0 creates=20959 renames=2834 deletes=11190
+damage applied: files_lost=6056 bytes_truncated=13711 pages_damaged=2 dir_ops_dropped=18462
+failures=998
+  FAIL iteration=0 round=1 seed=1000003: acked write lost: last sync-acked seq=45 but recovered seq=30 (44 ops durable, history=46)
+  FAIL iteration=1 round=0 seed=1000004: open failed: Corruption: manifest references missing file fuzzdb/000025.sst
+  FAIL iteration=2 round=0 seed=1000005: acked write lost: last sync-acked seq=37 but recovered seq=18 (36 ops durable, history=41)
+  FAIL iteration=3 round=0 seed=1000006: acked write lost: last sync-acked seq=24 but recovered seq=0 (23 ops durable, history=28)
+  FAIL iteration=4 round=0 seed=1000007: open failed: Corruption: manifest references missing file fuzzdb/000017.sst
+--- listing after the first failing crash ---
+fuzzdb/000009.sst size=902 synced=902 [entry unsynced]
+fuzzdb/000010.sst size=934 synced=934 [entry unsynced]
+fuzzdb/000011.log size=0 synced=0 [entry unsynced]
+fuzzdb/000013.sst size=1066 synced=1066 [entry unsynced]
+fuzzdb/CURRENT size=16 synced=16
+fuzzdb/MANIFEST-000012 size=177 synced=177 [entry unsynced]

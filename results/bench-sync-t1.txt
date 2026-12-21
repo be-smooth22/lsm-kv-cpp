@@ -1,0 +1,3 @@
+Keys: 16 bytes each, Values: 100 bytes each, Entries: 3000, threads: 1, sync: 1, cache: 256 MB, write_buffer: 64 MB
+fillrandom   : 3058.631 micros/op        327 ops/sec      0.0 MB/s  (3000 ops, 1 threads, 9.18s) files[ 0 0 0 0 0 0 0 ] bytes[ 0K 0K 0K 0K 0K 0K 0K ] stalls=0ms cache_hit=0.0%
+stats: flushes=0 compactions=0 trivial_moves=0 flushed=0.0MB compacted_in=0.0MB compacted_out=0.0MB rate_sleep=0.0s

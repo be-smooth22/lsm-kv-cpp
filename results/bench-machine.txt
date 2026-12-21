@@ -1,0 +1,4 @@
+machine: Apple M5 Pro, 15 cores, 24 GB, macOS 27.2.1
+ssd: Model: APPLE SSD AP1024Z
+compiler: Apple clang version 21.0.0 (clang-2100.5.3.3)
+date: Mon Dec 21 07:34:40 IST 2026

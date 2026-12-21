@@ -1,0 +1,6 @@
+Keys: 16 bytes each, Values: 100 bytes each, Entries: 1000000, threads: 4, sync: 0, cache: 8 MB, write_buffer: 16 MB
+fillrandom   :    4.400 micros/op     227267 ops/sec     25.1 MB/s  (1000000 ops, 4 threads, 4.40s) files[ 0 2 0 0 0 0 0 ] bytes[ 0K 77687K 0K 0K 0K 0K 0K ] stalls=0ms cache_hit=0.0%
+waitforcompaction :    0.000 micros/op          0 ops/sec      0.0 MB/s  (1 ops, 4 threads, 0.00s) files[ 0 2 0 0 0 0 0 ] bytes[ 0K 77687K 0K 0K 0K 0K 0K ] stalls=0ms cache_hit=0.0%
+  (631865 of 1000000 reads found)
+readrandom   :    1.684 micros/op     593789 ops/sec     65.7 MB/s  (1000000 ops, 4 threads, 1.68s) files[ 0 2 0 0 0 0 0 ] bytes[ 0K 77687K 0K 0K 0K 0K 0K ] stalls=0ms cache_hit=9.8%
+stats: flushes=8 compactions=2 trivial_moves=0 flushed=115.7MB compacted_in=162.1MB compacted_out=122.3MB rate_sleep=0.0s

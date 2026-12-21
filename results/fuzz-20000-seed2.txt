@@ -1,0 +1,5 @@
+power-cut fuzzer: iterations=20000 seed=2 ops/round=150 rounds=3 keys=40 sync_prob=0.20 bug=none
+iterations=20000 crashes=82866 (during open: 22866) ops=2757610 sync_acked_writes=525425 snapshot_checks=135432 torn_logs_recovered=11800
+mock fs: appends=10756731 file_syncs=1875711 dir_syncs=1004331 creates=1165646 renames=125326 deletes=950017
+damage applied: files_lost=42546 bytes_truncated=4389915 pages_damaged=686 dir_ops_dropped=84684
+failures=0
