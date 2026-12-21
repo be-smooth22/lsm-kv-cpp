@@ -1,0 +1,11 @@
+build/
+build-*/
+*.o
+*.a
+*.dSYM/
+/tmp/
+.cache/
+bench-db/
+fuzz-db/
+compile_commands.json
+.DS_Store
